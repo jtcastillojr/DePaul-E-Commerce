@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block head %}
+
+<div class="header-container">
+    <div class="nav-links">
+        <a href="{% url 'explore' %}" class="btn btn-primary">Home </a>
+    </div>
+</div>
+
+<div class="sidebar-container">
+    <div class="sidebar">
+        <p><strong>Product Name: </strong>{{ product.name }}</p>
+        <p>{{ product.description }}</p>
+        <p><strong>Price: </strong>${{ product.price }}</p>
+        <p><strong>Made Available: </strong>{{ product.made_available }}</p>
+        <p><strong>Location: </strong>{{product.user.profile.get_campus_display}}</p>
+
+        {% if product.available_until %} 
+            <p><strong>Available Until: {{ product.available_until }}</strong></p>
+        {% endif %}
+
+        {% if product.color %} 
+            <p><strong>Color(s): </strong>{{ product.color }}</p>
+        {% endif %}
+
+        {% if product.quality %} 
+            <p><strong>Condition: </strong>{{ product.quality }}</p>
+        {% endif %}
+
+        {% if product.brand %} 
+            <p><strong>Brand(s): </strong>{{ product.brand }}</p>
+        {% endif %}
+
+        {% if product.contact_info %} 
+            <p>{{ product.contact_info }}</p>
+        {% endif %}
+
+        {% if product.associated_classes %}
+            <p>Associated Classes: </p>
+            <ul>
+                {% for class in product.associated_classes.all %}
+                    <li>{{ class.name }}</li>
+                {% empty %}
+                    <li>No Associated Classes</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <form method="POST" action="{% url 'add_to_cart' %}">
+            {% csrf_token %}
+            <input type="hidden" name="product_id" value="{{ product.id }}">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </div>
+    <div class="image-container">
+        <img src="{{ product.image.url }}" width="700" height="700"/>
+    </div>
+</div>
+
+{% endblock %}
+

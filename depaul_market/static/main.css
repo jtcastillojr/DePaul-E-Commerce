@@ -1,0 +1,824 @@
+/* General Body Styles */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* class swap and firesale button */
+.button-row {
+    display: flex;
+    gap: 10px; 
+    margin-top: 10px;
+    padding-bottom: 10px;
+}
+
+.form-container {
+    max-width: 800px; /* Adjust width as necessary */
+    margin: 0 auto; /* Center the form on the page */
+    padding: 20px; /* Add padding around the form */
+    background-color: #f9f9f9; /* Optional: background color for form container */
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); /* Optional: subtle shadow for depth */
+    border-radius: 8px; /* Optional: rounded corners */
+}
+
+.form-group {
+    margin-bottom: 15px; /* Space between form fields */
+}
+
+h1 {
+    text-align: center; /* Center the heading */
+    color: #1E4D9B; /* DePaul blue color */
+}
+
+/* Make the form group inline for specific fields */
+.inline-group {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Space between label and input */
+}
+
+.inline-group label {
+    flex: 0 0 auto; /* Keep the label width natural */
+    margin-bottom: 0; /* Remove extra bottom margin */
+}
+
+.inline-group input[type="file"] {
+    flex: 1; /* Allow input to take available space */
+    padding: 8px; /* Adjust padding as needed */
+    border: 1px solid #CCCCCC;
+    border-radius: 8px;
+    background-color: #F0F0F0;
+}
+
+
+/* Header Container */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: #1E4D9B; /* DePaul Blue */
+    border-radius: 0;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-top: 4px solid #CC0000; /* Red top border */
+}
+
+/* Left navigation links */
+.nav-links {
+    display: flex;
+}
+
+/* Right-aligned navigation links */
+.nav-links-right {
+    display: flex;
+    margin-left: auto;
+}
+
+/* Styling for all navigation links */
+.nav-links a,
+.nav-links-right a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 8px 12px;
+    background-color: #1E4D9B;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links-right a:hover {
+    background-color: #CC0000; /* DePaul Red */
+    color: white;
+}
+
+
+.sidebar-container {
+    display: flex;
+    height: 100vh; /* Ensure the container takes up the full viewport height */
+    overflow: hidden; /* Prevent the sidebar from scrolling */
+}
+
+.sidebar {
+    width: 15%;
+    padding: 15px;
+    background-color: #003f87; /* DePaul Blue background */
+    color: white; /* White text for better contrast */
+    border-right: 1px solid #ccc;
+    position: relative;
+    top: 0;
+    height: 100%; /* Ensure the sidebar takes up the full height of the container */
+    overflow-y: auto; /* Allow the sidebar to scroll if its content overflows */
+    flex-shrink: 0; /* Prevent the sidebar from shrinking */
+}
+
+.content-container {
+    flex-grow: 1; /* Allow the content container to take up the remaining space */
+    padding: 15px;
+    overflow-y: auto; /* Make the content container scrollable */
+    height: 100%; /* Ensure the content container takes up the full height of the container */
+}
+
+/* Image Container Styling */
+.image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75%; /* Adjust the width as needed */
+    padding: 15px;
+    margin-left: 10%;
+}
+
+/* Filter Section */
+.filter-section {
+    margin-bottom: 20px;
+}
+
+.filter-section label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.filter-section .dropdown {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.filter-section .dropdown input[type="radio"] {
+    margin-right: 10px;
+}
+
+.filter-section .dropdown label {
+    margin-left: 5px;
+    display: inline-block;
+}
+
+/* Search and Filter Inputs */
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Search Button */
+button[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* Listing Grid */
+.listing-grid {
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start; /* Ensure proper alignment */
+}
+
+/* Listing Grid */
+.listing-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+    padding: 10px;
+}
+
+/* Listing Cards */
+.listing-card {
+    width: 280px; /* Adjust card width as per example */
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transition: transform 0.2s ease;
+    margin: 10px;
+}
+
+.listing-card:hover {
+    transform: scale(1.02);
+}
+
+/* Price Tag Styling */
+.listing-price {
+    font-size: 1.2em;
+    color: #008000; /* Green color for price as in example */
+    font-weight: bold;
+    margin-right: 250px;
+    margin-top: 0;
+}
+
+/* Image Styling */
+.listing-card img {
+    max-width: 100%;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    height: 180px; /* Fixed height for consistency */
+    object-fit: cover;
+}
+
+/* Title Styling */
+.listing-title {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 400;
+    font-size: 25px;
+    color: #2980b9; /* Link color similar to example */
+    margin-right: 250px;
+}
+
+/* Location Styling */
+.listing-location {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: #2980b9; /* Link color similar to example */
+    margin-right: 100px;
+    margin-bottom: 15px;
+}
+
+.listing-title-location {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.listing-title, .listing-location {
+    margin: 0;
+}
+
+.listing-user {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: #2980b9; /* Link color similar to example */
+    margin-right: 250px;
+}
+
+/* Button Styling for Actions */
+.listing-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.action-button {
+    background-color: #007bff;
+    color: white;
+    padding: 6px 10px;
+    font-size: 0.9em;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.action-button:hover {
+    background-color: #0056b3;
+}
+
+
+/* Auth Container (Login/Signup) */
+
+.logo-container {
+   align-items: center;
+   margin: 100px auto 100px auto;
+    text-align: center;
+}
+.logo-image {
+    align-items: center;
+    
+}
+.auth-container {
+    background-color: #1E4D9B;
+    color: white;
+    width: 400px;
+    padding: 30px;
+    padding-right: 50px;
+    border-radius: 0;
+    margin: 100px auto 100px auto; /* Add more top margin for logo space */
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3); /* Enhanced shadow for depth */
+}
+
+.auth-container h2 {
+    margin-bottom: 20px;
+    color: #FFFFFF;
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+/* Form Group - Input Labels and Fields */
+.form-group label {
+    padding-top: 10px;
+    margin-bottom: 8px;
+    color: #000000; /* Change label color to white */
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 16px;
+    border: 1px solid #CCCCCC;
+    border-radius: 8px;
+    background-color: #F0F0F0;
+    font-size: 0.95em;
+}
+.form-group-campus {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+/* Button Styling */
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #4A90E2; /* Lighter blue for the button */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    margin-top: 15px;
+}
+
+.auth-btn:hover {
+    background-color: #357ABD; /* Darker shade on hover */
+}
+
+/* Profile Page */
+.profile-container {
+    background-color: #FFFFFF;
+    border: 1px solid #CCCCCC;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-header h1 {
+    color: #1E4D9B;
+    font-size: 28px;
+    margin: 0;
+}
+
+.intro-box {
+    padding: 15px;
+    background-color: #ecf0f1;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    font-size: 1.1em;
+}
+
+.intro-box h3 {
+    color: #1E4D9B;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.intro-box p {
+    font-size: 16px;
+    color: #333;
+}
+/* Messages (Error/Success) */
+.messages {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.messages li {
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+}
+
+.messages li.success {
+    background-color: #4CAF50;
+}
+
+.messages li.error {
+    background-color: #f44336;
+}
+
+/* Footer */
+footer {
+    background-color: #1E4D9B;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+    left: 0;
+    border-top: 2px solid #CC0000;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profile-management {
+        width: 90%;
+    }
+
+    .user-info, .intro-box {
+        font-size: 1em;
+    }
+
+    .btn-primary {
+        width: 100%; 
+        margin-bottom: 10px; 
+    }
+
+    /* Adjust sidebar for mobile screens */
+    .sidebar {
+        width: 100%; 
+        border-right: none; 
+        margin-bottom: 20px; 
+        position: relative; 
+    }
+
+    .listing-grid {
+        width: 100%;
+        justify-content: center; /* Center items in mobile view */
+    }
+
+    /* Adjust listing cards for mobile */
+    .listing-card {
+        width: 100%; 
+        margin-bottom: 20px; 
+    }
+
+    /* Adjust image size for listings on mobile */
+    .listing-card img {
+        max-width: 100%;
+        height: auto; 
+    }
+
+    /* Adjust filters for mobile */
+    .filter-section .dropdown {
+        display: flex;
+        flex-direction: row; 
+        flex-wrap: wrap; 
+    }
+
+    .filter-section .dropdown label {
+        flex: 1 0 50%; 
+        margin-left: 0; 
+    }
+}
+
+/* Further adjustments for very small screens */
+@media (max-width: 576px) {
+    .profile-management {
+        width: 100%; 
+    }
+
+    .sidebar {
+        padding: 10px; 
+    }
+
+    .listing-card {
+        padding: 10px; 
+    }
+
+    .listing-card img {
+        width: 100%; 
+    }
+
+    /* Make navigation links stack vertically on mobile */
+    .nav-links a {
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    /* Adjust buttons */
+    .btn-primary {
+        padding: 10px 15px; 
+        font-size: 1em; 
+    }
+}
+/* Navigation Links - Consistent with Explore Page */
+.nav-links a {
+    margin-right: 15px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 12px;
+    background-color: #1E4D9B;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+    background-color: #CC0000; /* DePaul Red */
+    color: white;
+}
+
+
+
+/* Container styling for the links */
+.profile-nav-container {
+    padding: 10px;
+    background-color: #1E4D9B; /* DePaul Blue */
+    border-radius: 0px;
+    border-top: 4px solid #CC0000; /* DePaul Red border for contrast */
+    display: flex;
+    justify-content: flex-start; /* Align links to the left */
+    gap: 15px;
+}
+
+/* Styling for the links in profile pages */
+.profile-nav-container a {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 8px 12px;
+    background-color: #1E4D9B;
+    border-radius: 0px;
+    transition: background-color 0.3s ease;
+}
+
+.profile-nav-container a:hover {
+    background-color: #CC0000; 
+}
+
+/* Hover effect for consistency */
+.profile-nav-container a:hover {
+    background-color: #CC0000;
+    text-decoration: underline;
+}
+
+/* Profile Listing grid adjustment */
+.profile-listing-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; 
+    padding: 20px 0;
+    justify-content: flex-start; /* Align listings properly */
+}
+
+/* Profile listing card adjustments */
+.profile-listing-card {
+    width: 250px; 
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Soft shadow for better visibility */
+    text-align: center;
+    height: 400px; /* Ensure consistent card height */
+}
+
+.profile-listing-card img {
+    max-width: 100%;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    height: 180px; /* Consistent image height */
+}
+
+.profile-listing-card p {
+    margin: 5px 0;
+}
+
+/* Edit and Delete buttons aligned horizontally */
+.profile-listing-card .listing-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Style for the edit and delete buttons */
+.profile-listing-card button {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.profile-listing-card button:hover {
+    background-color: #0056b3;
+}
+
+/* Search Bar Styling */
+
+.search-bar-listing {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    margin-bottom: 50px;
+    max-width: 600px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 25px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.search-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    margin-bottom: 50px;
+    max-width: 600px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 25px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.search-bar input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 25px 0 0 25px;
+    font-size: 1em;
+    color: #333;
+}
+
+.search-bar input[type="text"]::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+.search-bar button {
+    padding: 10px 15px;
+    border: none;
+    background-color: transparent;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: #333;
+}
+
+/* Welcome Header */
+.welcome-header {
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-size: 2.5em;
+    color: #1E4D9B; 
+    margin-bottom: 30px;
+}
+
+/* Landing Container */
+.landing-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Category Grid */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 items per row */
+    gap: 30px;
+    align-items: center;
+    justify-items: center;
+    margin-top: 20px;
+}
+
+/* Category Item */
+.category-item {
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.category-item:hover {
+    transform: scale(1.1);
+}
+
+/* Icon Images */
+.category-item img {
+    width: 80px; /* Larger icon size */
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* Category Name */
+.category-item p {
+    font-size: 16px;
+    color: #003d7e; /* DePaul theme color */
+    font-weight: bold;
+}
+
+/* Typing animation */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: #1E4D9B; }
+}
+
+/* Responsive Design for Landing Page */
+@media (max-width: 768px) {
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 items per row on smaller screens */
+        gap: 20px;
+    }
+
+    .category-item img {
+        width: 60px;
+        height: 60px;
+    }
+}
+/* Styling for Filter Links */
+.filter-section a {
+    display: block;
+    color: white; /* White text for contrast */
+    padding: 6px; /* Smaller padding to reduce size */
+    border-radius: 4px; /* Slightly round corners */
+    text-decoration: none;
+    font-weight: bold;
+    margin-bottom: 8px; /* Reduce space between links */
+    background-color: #1E4D9B; /* DePaul Blue */
+    transition: background-color 0.3s ease;
+    text-align: center; /* Center text */
+  }
+ 
+ 
+ 
+  .search-bar-input {
+    width: 90%; /* Adjust to make it fit within the container */
+    padding: 8px;
+    border-radius: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    margin-bottom: 10px;
+    box-sizing: border-box; /* Ensure padding and border are included in the width */
+}
+
+.aboutpage {
+    font-family: 'Times New Roman', Times, serif;
+
+}
+
+.aboutpage p{
+    text-align: center;
+    font-size: large;
+    box-sizing: border-box;
+    width: 70%;
+    margin: 0% auto;
+}
+
+.aboutpage h3{
+    text-align: center;
+    font-size: x-large;
+    font-style: italic;
+    color: #1E4D9B;
+}
+
+.aboutpage h1{
+    text-align: center;
+    font-size: xx-large;
+    font-style: italic;
+    color: #1E4D9B;
+}
+
+.uploadreviews {
+    border: 1px solid white;
+    padding: 15px;
+}

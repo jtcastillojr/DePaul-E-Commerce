@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<body>
+    <!-- Back to Explore Button -->
+    <a href="{% url 'explore' %}" class="btn btn-primary">Back to Explore</a>
+    <!-- Greeting -->
+    <h1>Welcome to {{ user.username }}'s Listings</h1>
+
+    <!-- Show the introduction if it exists, otherwise show a default message -->
+    <div class="intro-box">
+        <h3>About {{ user.username }}</h3>
+        {% if user.profile.introduction %}
+            <p>{{ user.profile.introduction }}</p>
+        {% else %}
+            <p>This user has not added an introduction yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Listings Section -->
+    {% if listings %}
+        <ul>
+        {% for listing in listings %}
+            <li>
+                <p><strong>{{ listing.name }}</strong> - ${{ listing.price }}</p>
+                <p>{{ listing.description }}</p>
+                <img src="{{ listing.image.url }}" width="200" height="200" alt="Listing Image">
+                
+                <!-- Add to Cart Form -->
+                <form method="post" action="{% url 'add_to_cart' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_id" value="{{ listing.id }}">
+                    <button type="submit" class="btn btn-success">Add to Cart</button>
+                </form>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>{{ user.username }} has not posted any listings yet.</p>
+    {% endif %}
+
+    <h2>Reviews for {{ user.username }}</h2>
+    {% if reviews %}
+        <ul>
+            {% for review in reviews %}
+                <div class='uploadreviews'>
+                <li>{{ review.user.username }} posted: {{ review.leavereview }}</li>
+                {% if review.user == request.user %}
+                <form method="post" action="{% url 'deletereview' review_id=review.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+                <form method="post" action="{% url 'editreview' review_id=review.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Editt</button>
+                </form>
+                
+                {% endif %}
+            </div>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No reviews for this user.</p>
+    {% endif %}
+
+    <!-- Review Form -->
+    <form method="post" action="{% url 'user_listings' user_id=user.id %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create</button>
+    </form>
+</body>
+
+
+{% endblock %}
